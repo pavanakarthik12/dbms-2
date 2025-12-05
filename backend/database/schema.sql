@@ -70,3 +70,27 @@ CREATE TABLE IF NOT EXISTS todays_special (
     description TEXT,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Inventory table
+CREATE TABLE IF NOT EXISTS inventory (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(100) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    quantity INTEGER NOT NULL,
+    location VARCHAR(100) NOT NULL,
+    status VARCHAR(20) DEFAULT 'Available' CHECK(status IN ('Available', 'In Use', 'Maintenance', 'Damaged')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Visitors table
+CREATE TABLE IF NOT EXISTS visitors (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    visitor_name VARCHAR(100) NOT NULL,
+    visitor_phone VARCHAR(15) NOT NULL,
+    student_id INTEGER NOT NULL,
+    purpose TEXT NOT NULL,
+    entry_time TIMESTAMP NOT NULL,
+    exit_time TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);

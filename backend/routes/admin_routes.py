@@ -197,3 +197,32 @@ def update_menu():
     finally:
         if conn:
             conn.close()
+
+@admin_bp.route('/all-students', methods=['GET'])
+def get_all_students():
+    # Get all students for fee tracking
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        
+        cursor.execute("SELECT * FROM students ORDER BY name")
+        students = cursor.fetchall()
+        
+        result = []
+        for student in students:
+            result.append({
+                'id': student['id'],
+                'name': student['name'],
+                'year': student['year'],
+                'branch': student['branch'],
+                'class_section': student['class_section'],
+                'fee_status': student['fee_status'],
+                'room_number': student['room_number']
+            })
+        
+        return jsonify(result), 200
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()

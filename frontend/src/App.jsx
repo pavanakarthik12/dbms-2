@@ -9,6 +9,10 @@ import ComplaintsPage from './pages/ComplaintsPage';
 import MaintenancePage from './pages/MaintenancePage';
 import RoomChangePage from './pages/RoomChangePage';
 import RoomSearchPage from './pages/RoomSearchPage';
+import FeeTrackingPage from './pages/FeeTrackingPage';
+import StudentReportsPage from './pages/StudentReportsPage';
+import InventoryPage from './pages/InventoryPage';
+import VisitorLogPage from './pages/VisitorLogPage';
 import Layout from './components/Layout';
 
 const ProtectedRoute = ({ children, allowedRole }) => {
@@ -62,6 +66,10 @@ function AppRoutes() {
         <Route index element={<Navigate to="dashboard" />} />
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="room-search" element={<RoomSearchPage />} />
+        <Route path="fee-tracking" element={<FeeTrackingPage />} />
+        <Route path="reports" element={<StudentReportsPage />} />
+        <Route path="inventory" element={<InventoryPage />} />
+        <Route path="visitors" element={<VisitorLogPage />} />
         <Route path="menu" element={<MenuPage />} />
         <Route path="complaints" element={<ComplaintsPage />} />
         <Route path="maintenance" element={<MaintenancePage />} />

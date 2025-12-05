@@ -159,6 +159,45 @@ for item in menu_items:
 # Insert today's special
 cursor.execute("INSERT OR IGNORE INTO todays_special (id, dish_name) VALUES (?, ?)", (1, 'Chicken Biryani'))
 
+# Insert sample inventory data
+inventory_items = [
+    ('Bed', 'Furniture', 45, 'All Rooms', 'In Use'),
+    ('Study Table', 'Furniture', 45, 'All Rooms', 'In Use'),
+    ('Chair', 'Furniture', 90, 'All Rooms', 'In Use'),
+    ('Wardrobe', 'Furniture', 45, 'All Rooms', 'In Use'),
+    ('Water Cooler', 'Electronics', 3, 'Each Floor', 'Available'),
+    ('Washing Machine', 'Electronics', 2, 'Laundry Room', 'Available'),
+    ('Microwave', 'Kitchen', 1, 'Common Kitchen', 'In Use'),
+    ('Refrigerator', 'Kitchen', 2, 'Common Kitchen', 'Available'),
+    ('Gas Stove', 'Kitchen', 4, 'Common Kitchen', 'Available'),
+    ('Vacuum Cleaner', 'Cleaning', 3, 'Storage Room', 'Available'),
+    ('Mop', 'Cleaning', 15, 'Each Floor', 'Available'),
+    ('Broom', 'Cleaning', 15, 'Each Floor', 'Available'),
+    ('Cricket Bat', 'Sports', 5, 'Sports Room', 'Available'),
+    ('Football', 'Sports', 3, 'Sports Room', 'Available'),
+    ('Badminton Racket', 'Sports', 8, 'Sports Room', 'Available'),
+    ('Fire Extinguisher', 'Maintenance', 6, 'Each Floor', 'Available'),
+    ('Toolbox', 'Maintenance', 2, 'Maintenance Room', 'Available'),
+    ('LED TV', 'Electronics', 1, 'Common Room', 'In Use'),
+    ('WiFi Router', 'Electronics', 3, 'Each Floor', 'In Use'),
+    ('Water Dispenser', 'Electronics', 5, 'Common Areas', 'Available')
+]
+
+for item in inventory_items:
+    cursor.execute("INSERT OR IGNORE INTO inventory (name, category, quantity, location, status) VALUES (?, ?, ?, ?, ?)", item)
+
+# Insert sample visitor data
+visitors = [
+    ('Rajesh Kumar', '9876543210', 2, 'Family Visit', '2024-12-03 10:00:00', '2024-12-03 14:00:00'),
+    ('Priya Sharma', '9876543211', 3, 'Friend Visit', '2024-12-03 15:30:00', '2024-12-03 18:00:00'),
+    ('Amit Patel', '9876543212', 5, 'Parent Visit', '2024-12-04 09:00:00', None),
+    ('Sneha Reddy', '9876543213', 7, 'Sibling Visit', '2024-12-04 11:00:00', None),
+    ('Vikram Singh', '9876543214', 10, 'Family Visit', '2024-12-02 10:00:00', '2024-12-02 16:00:00')
+]
+
+for visitor in visitors:
+    cursor.execute("INSERT OR IGNORE INTO visitors (visitor_name, visitor_phone, student_id, purpose, entry_time, exit_time) VALUES (?, ?, ?, ?, ?, ?)", visitor)
+
 # Commit changes and close connection
 conn.commit()
 conn.close()
